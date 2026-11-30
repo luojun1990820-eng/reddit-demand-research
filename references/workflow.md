@@ -14,7 +14,7 @@ New-Item -ItemType Directory -Force -Path $W | Out-Null
   --after <YYYY-MM-DD> --before <YYYY-MM-DD> --max-pages 400 `
   --comment-posts 15 --comment-limit 100 --min-comments 3 --pause 1.2 --out "$W\harvest"
 
-& $py "$SKILL\scripts\select.py" --harvest "$W\harvest" --out "$W\candidates.csv" `
+& $py "$SKILL\scripts\shortlist.py" --harvest "$W\harvest" --out "$W\candidates.csv" `
   --after <YYYY-MM-DD> --before <YYYY-MM-DD> --per-sub 40
 ```
 
@@ -39,7 +39,7 @@ New-Item -ItemType Directory -Force -Path $W | Out-Null
 默认的选片按"抱怨密度"排序,证明的是痛。要证明**有人付钱**,在同一步加两个参数:
 
 ```powershell
-& $py "$SKILL\scripts\select.py" --harvest "$W\harvest" --out "$W\paid.csv" `
+& $py "$SKILL\scripts\shortlist.py" --harvest "$W\harvest" --out "$W\paid.csv" `
   --after <YYYY-MM-DD> --before <YYYY-MM-DD> --per-sub 20 `
   --paid-only --paid-tier strong
 ```
@@ -73,7 +73,7 @@ New-Item -ItemType Directory -Force -Path $W | Out-Null
 
 ## 语义排除
 
-`select.py` 只做关键词级过滤。以下由你判断并**删行**(删行不改列):招聘、店铺转让、广告、自我推广、纯信息贴、与经营无关的帖子。
+`shortlist.py` 只做关键词级过滤。以下由你判断并**删行**(删行不改列):招聘、店铺转让、广告、自我推广、纯信息贴、与经营无关的帖子。
 
 删行时记下条数,写进采集日志。
 

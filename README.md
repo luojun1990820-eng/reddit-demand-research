@@ -52,7 +52,7 @@ python3 scripts/harvest.py \
   --out ./harvest
 
 # 2. score and shortlist candidates
-python3 scripts/select.py --harvest ./harvest --out ./candidates.csv --per-sub 40
+python3 scripts/shortlist.py --harvest ./harvest --out ./candidates.csv --per-sub 40
 
 # 3. tag: copy candidates.csv -> tagged.csv, fill `signals` (S1..S4) and `pain`
 # 4. verify: 13 checks, non-zero exit means do not deliver
@@ -68,7 +68,7 @@ Windows PowerShell equivalents are in [`SKILL.md`](SKILL.md).
 | Script | Input → output | Role |
 |---|---|---|
 | `scripts/harvest.py` | params → `posts.csv`, `comments.csv`, `stats.json` | Pages the archive backwards by timestamp; pulls top comments with permalinks |
-| `scripts/select.py` | `harvest/` → `candidates.csv`, `candidates_evidence.csv` | Exclusions, relevance filter, crosspost dedupe, ranking, N per community |
+| `scripts/shortlist.py` | `harvest/` → `candidates.csv`, `candidates_evidence.csv` | Exclusions, relevance filter, crosspost dedupe, ranking, N per community |
 | `scripts/verify.py` | `tagged.csv` + `harvest/` → exit code | 13 hard checks |
 | `scripts/audit_competitors.py` | URL list → capability table | Scrapes competitor pages: platform coverage, field count, ads/returns handling |
 | `scripts/selftest.py` | none | 1 positive + 3 negative fixtures, offline audit replay, feedback regression |

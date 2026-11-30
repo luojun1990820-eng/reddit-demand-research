@@ -7,7 +7,7 @@ ordering and the per-community cap. Also binds each row to one verbatim
 quote and its comment permalink, so `quote_en` becomes a lookup instead
 of a transcription.
 
-  & $py select.py --harvest harvest --out candidates.csv \
+  & $py shortlist.py --harvest harvest --out candidates.csv \
       --after 2026-05-26 --before 2026-11-26 --per-sub 40
 
 Writes candidates.csv (the 8 report columns, signals/pain blank) and

@@ -46,7 +46,7 @@ py=python3
 | 脚本 | 输入 → 输出 | 职责 |
 |---|---|---|
 | `scripts/harvest.py` | 纯参数 → `posts.csv` / `comments.csv` / `stats.json` | 归档翻页取帖,评论树取高赞评论(带评论 permalink) |
-| `scripts/select.py` | `harvest/` → `candidates.csv` + `candidates_evidence.csv` | 排除、相关性过滤、crosspost 去重、排序、每社区 40 条;并把 `quote_en` 绑定成该帖最高分评论的原话。加 `--paid-only` 切到"钱"的视角(见下) |
+| `scripts/shortlist.py` | `harvest/` → `candidates.csv` + `candidates_evidence.csv` | 排除、相关性过滤、crosspost 去重、排序、每社区 40 条;并把 `quote_en` 绑定成该帖最高分评论的原话。加 `--paid-only` 切到"钱"的视角(见下) |
 | `scripts/verify.py` | `tagged.csv` + `harvest/` → 退出码 | 13 项硬检查,非 0 即不交付 |
 | `scripts/audit_competitors.py` | 网址列表 → 竞品能力表 | 抓竞品页面,输出平台覆盖/字段数/是否算广告与退货;主张"有缺口"之前必须先跑 |
 | `scripts/selftest.py` | 无 | 用 `tests/` 夹具跑 1 正 3 反,确认工具没坏 |
@@ -58,7 +58,7 @@ py=python3
 细节在 [references/workflow.md](references/workflow.md),**开始前完整读一遍**。摘要:
 
 1. **采集** — 时间窗按用户要求给 `--after/--before`。`--max-pages` 要足够大,6 个月窗口对日更社区约需 185 页。
-2. **选片** — `select.py` 出 `candidates.csv`,八列,`signals`/`pain` 留空。
+2. **选片** — `shortlist.py` 出 `candidates.csv`,八列,`signals`/`pain` 留空。
 3. **打标** — 把 `candidates.csv` 另存为 `tagged.csv`,只填 `signals`(S1..S4 组合)和 `pain`(一句话,同一痛点同一写法)。语义排除(招聘、纯信息贴)在这一步删行。
 4. **验证** — `verify.py` 全绿才算完成。
 5. **聚合** — 按 pain 聚类、标信号组合、算 Top 10,每个机会给需求/替代品/缺口/形态/定价线索。
@@ -70,7 +70,7 @@ py=python3
 `--paid-only` 换成**钱已经动过的帖**:quote 里必须出现金额或"我付/我订阅/我换了/我退了"。
 
 ```powershell
-& $py "$SKILL\scripts\select.py" --harvest "$W\harvest" --out "$W\paid.csv" `
+& $py "$SKILL\scripts\shortlist.py" --harvest "$W\harvest" --out "$W\paid.csv" `
   --after 2026-08-01 --before 2026-11-26 --per-sub 20 --paid-only --paid-tier strong
 ```
 

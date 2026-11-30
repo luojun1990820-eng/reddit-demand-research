@@ -27,13 +27,13 @@
 
 测试样本 300 帖里 160 帖 `removed=true`。这不一定是采集错误:严格治理的子版(如 r/restaurantowners)大量帖子会被版主/自动规则删除。
 
-`select.py` 会直接丢弃这些行。需判断时跑:
+`shortlist.py` 会直接丢弃这些行。需判断时跑:
 
 ```powershell
 & $py -c "import csv,collections; rows=list(csv.DictReader(open(r'<W>\harvest\posts.csv',encoding='utf-8-sig'))); print(collections.Counter(r['community'] for r in rows if r['removed']=='True'))"
 ```
 
-如果某社区几乎全被删,说明归档口径把"已删除"标得太宽,此时应改用「仅排除 `removed_by_category=moderator`」的自定义口径,改 `select.py` 顶部逻辑,并在 `feedback.md` 记一条 B 类。
+如果某社区几乎全被删,说明归档口径把"已删除"标得太宽,此时应改用「仅排除 `removed_by_category=moderator`」的自定义口径,改 `shortlist.py` 顶部逻辑,并在 `feedback.md` 记一条 B 类。
 
 ## `verify.py` 常见 FAIL
 
