@@ -1,0 +1,7 @@
+{
+ "_note": "Competitor pages used as offline fixtures for audit_competitors.py. Refresh with: & $py scripts/refresh_fixtures.py --write",
+ "yotpo.html.gz": "https://www.yotpo.com/tools/ebay-fee-calculator/",
+ "etsyfeecalculator.html.gz": "https://www.etsyfeecalculator.com/",
+ "ebayfeescalculator.html.gz": "https://www.ebayfeescalculator.com/",
+ "apify.html.gz": "https://apify.com/trovevault/marketplace-fee-calculator"
+}

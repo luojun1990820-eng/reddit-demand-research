@@ -1,0 +1,27 @@
+{
+  "BarOwners": {
+    "posts": 100,
+    "window_from": "2026-10-01",
+    "window_to": "2026-11-25",
+    "by_month": {
+      "2026-10": 55,
+      "2026-11": 45
+    },
+    "median_comments": 10.0,
+    "median_score": 5.0,
+    "comment_threads_pulled": 3,
+    "pages_capped": false
+  },
+  "restaurantowners": {
+    "posts": 200,
+    "window_from": "2026-11-09",
+    "window_to": "2026-11-25",
+    "by_month": {
+      "2026-11": 200
+    },
+    "median_comments": 0.0,
+    "median_score": 1.0,
+    "comment_threads_pulled": 3,
+    "pages_capped": true
+  }
+}

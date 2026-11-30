@@ -1,0 +1,67 @@
+{
+ "_refreshed": "2026-11-28",
+ "apify.html.gz": {
+  "terms": {
+   "profit": true,
+   "shipping": true,
+   "ads": true,
+   "returns": true
+  },
+  "fields": 0,
+  "platforms": [
+   "ebay",
+   "amazon",
+   "etsy",
+   "shopify",
+   "tiktok"
+  ],
+  "year": "2026"
+ },
+ "ebayfeescalculator.html.gz": {
+  "terms": {
+   "profit": true,
+   "shipping": false,
+   "ads": false,
+   "returns": false
+  },
+  "fields": 8,
+  "platforms": [
+   "ebay",
+   "amazon",
+   "etsy",
+   "paypal",
+   "square"
+  ],
+  "year": ""
+ },
+ "etsyfeecalculator.html.gz": {
+  "terms": {
+   "profit": true,
+   "shipping": true,
+   "ads": true,
+   "returns": true
+  },
+  "fields": 9,
+  "platforms": [
+   "ebay",
+   "etsy",
+   "shopify"
+  ],
+  "year": "2026"
+ },
+ "yotpo.html.gz": {
+  "terms": {
+   "profit": true,
+   "shipping": true,
+   "ads": true,
+   "returns": false
+  },
+  "fields": 8,
+  "platforms": [
+   "ebay",
+   "shopify",
+   "paypal"
+  ],
+  "year": ""
+ }
+}
