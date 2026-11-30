@@ -1,5 +1,7 @@
 # reddit-demand-research
 
+[![selftest](https://github.com/luojun1990820-eng/reddit-demand-research/actions/workflows/selftest.yml/badge.svg)](https://github.com/luojun1990820-eng/reddit-demand-research/actions/workflows/selftest.yml)
+
 Turn Reddit complaints into a **verifiable opportunity pool** — every quote, score and link traceable to a row in a CSV you can open.
 
 A [DeepSeek Harness](https://github.com/) skill, but the scripts are plain Python and run anywhere.
@@ -71,6 +73,7 @@ Windows PowerShell equivalents are in [`SKILL.md`](SKILL.md).
 | `scripts/audit_competitors.py` | URL list → capability table | Scrapes competitor pages: platform coverage, field count, ads/returns handling |
 | `scripts/selftest.py` | none | 1 positive + 3 negative fixtures, offline audit replay, feedback regression |
 | `scripts/refresh_fixtures.py` | none (dry-run by default) | Re-baselines the audit fixtures; `--write` to persist |
+| `scripts/check_frontmatter.py` | none | Validates the `SKILL.md` frontmatter contract (kebab-case name, description) |
 
 ## Two lenses: pain and money
 
@@ -93,6 +96,17 @@ python3 scripts/selftest.py     # expect 6 lines OK and exit 0
 6 cases: 4 run `verify.py` (1 clean sample must PASS, 3 corrupted samples must FAIL on the expected check), 1 replays `audit_competitors.py` against 4 stored HTML fixtures, 1 asserts the 8 historical lessons in `feedback.md` are still present. Fully offline.
 
 Re-baseline the audit fixtures quarterly, otherwise case 5 only proves "the code still runs", not "the baseline still reflects reality".
+
+## CI
+
+`.github/workflows/selftest.yml` runs on every push and pull request (Python 3.10 and 3.12, `ubuntu-latest`, no network, no secrets):
+
+| Step | What it proves |
+|---|---|
+| `python scripts/selftest.py` | the 6 offline cases still hold — the negative fixtures still fail on the expected check, the audit replay still matches, the 8 feedback lessons are still present |
+| `python scripts/check_frontmatter.py` | `SKILL.md` still has a valid kebab-case `name` and a usable description |
+
+The frontmatter check matters more than it looks: DSH silently drops a skill with invalid frontmatter, so a typo there is indistinguishable from "the skill does not exist". CI is the only place that surfaces it.
 
 ## Data source
 
